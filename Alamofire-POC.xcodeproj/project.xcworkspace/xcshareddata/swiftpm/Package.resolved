@@ -1,0 +1,24 @@
+{
+  "originHash" : "6ba9f410e05192e106ca4b64263df40c4dc247eebe480dbb7bc0fec5e06ea780",
+  "pins" : [
+    {
+      "identity" : "alamofire",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/alamofire/alamofire",
+      "state" : {
+        "revision" : "bda9ed57d72988a3a2ada33d824583541f86eac6",
+        "version" : "5.12.2"
+      }
+    },
+    {
+      "identity" : "debugswift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/DebugSwift/DebugSwift",
+      "state" : {
+        "revision" : "caabce0bfc7feccabe210698763b26e9ccfff002",
+        "version" : "1.20.0"
+      }
+    }
+  ],
+  "version" : 3
+}
