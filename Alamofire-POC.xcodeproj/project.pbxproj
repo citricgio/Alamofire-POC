@@ -8,7 +8,6 @@
 
 /* Begin PBXBuildFile section */
 		08CA3AE130C116C400DFA4BA /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 08CA3AE030C116C400DFA4BA /* Alamofire */; };
-		08CA3AE330C116C400DFA4BA /* AlamofireDynamic in Frameworks */ = {isa = PBXBuildFile; productRef = 08CA3AE230C116C400DFA4BA /* AlamofireDynamic */; };
 		08CA3AE630C116E300DFA4BA /* DebugSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 08CA3AE530C116E300DFA4BA /* DebugSwift */; };
 /* End PBXBuildFile section */
 
@@ -71,7 +70,6 @@
 			isa = PBXFrameworksBuildPhase;
 			files = (
 				08CA3AE130C116C400DFA4BA /* Alamofire in Frameworks */,
-				08CA3AE330C116C400DFA4BA /* AlamofireDynamic in Frameworks */,
 				08CA3AE630C116E300DFA4BA /* DebugSwift in Frameworks */,
 			);
 		};
@@ -127,7 +125,6 @@
 			name = "Alamofire-POC";
 			packageProductDependencies = (
 				08CA3AE030C116C400DFA4BA /* Alamofire */,
-				08CA3AE230C116C400DFA4BA /* AlamofireDynamic */,
 				08CA3AE530C116E300DFA4BA /* DebugSwift */,
 			);
 			productName = "Alamofire-POC";
@@ -602,11 +599,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 08CA3ADF30C116C400DFA4BA /* XCRemoteSwiftPackageReference "alamofire" */;
 			productName = Alamofire;
-		};
-		08CA3AE230C116C400DFA4BA /* AlamofireDynamic */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 08CA3ADF30C116C400DFA4BA /* XCRemoteSwiftPackageReference "alamofire" */;
-			productName = AlamofireDynamic;
 		};
 		08CA3AE530C116E300DFA4BA /* DebugSwift */ = {
 			isa = XCSwiftPackageProductDependency;
