@@ -12,20 +12,6 @@ final class ScenariosViewController: UIViewController {
     
     // MARK: - Properties
     
-    enum Scenario: String, CaseIterable {
-        case current
-        case registeredDelegate
-        
-        var title: String {
-            switch self {
-            case .current:
-                "Alamofire com certificado (como atua hoje)"
-            case .registeredDelegate:
-                "registerDelegateForDebugSwift()"
-            }
-        }
-    }
-    
     private let tableView = UITableView(frame: .zero, style: .insetGrouped)
     
     // MARK: - Lifecycle
