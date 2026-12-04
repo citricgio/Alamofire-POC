@@ -53,16 +53,6 @@
 			path = "Alamofire-POC";
 			sourceTree = "<group>";
 		};
-		08CA3AC430C1046000DFA4BA /* Alamofire-POCTests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "Alamofire-POCTests";
-			sourceTree = "<group>";
-		};
-		08CA3ACE30C1046000DFA4BA /* Alamofire-POCUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "Alamofire-POCUITests";
-			sourceTree = "<group>";
-		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -90,8 +80,6 @@
 			isa = PBXGroup;
 			children = (
 				08CA3AAD30C1045D00DFA4BA /* Alamofire-POC */,
-				08CA3AC430C1046000DFA4BA /* Alamofire-POCTests */,
-				08CA3ACE30C1046000DFA4BA /* Alamofire-POCUITests */,
 				08CA3AAC30C1045D00DFA4BA /* Products */,
 			);
 			sourceTree = "<group>";
@@ -144,9 +132,6 @@
 			dependencies = (
 				08CA3AC330C1046000DFA4BA /* PBXTargetDependency */,
 			);
-			fileSystemSynchronizedGroups = (
-				08CA3AC430C1046000DFA4BA /* Alamofire-POCTests */,
-			);
 			name = "Alamofire-POCTests";
 			productName = "Alamofire-POCTests";
 			productReference = 08CA3AC130C1046000DFA4BA /* Alamofire-POCTests.xctest */;
@@ -164,9 +149,6 @@
 			);
 			dependencies = (
 				08CA3ACD30C1046000DFA4BA /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				08CA3ACE30C1046000DFA4BA /* Alamofire-POCUITests */,
 			);
 			name = "Alamofire-POCUITests";
 			productName = "Alamofire-POCUITests";

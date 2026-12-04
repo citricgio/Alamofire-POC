@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Pong {
+nonisolated struct Pong: Decodable {
     let ok: Bool
     let clientCN: String //nome do certificado q o servidor recebeu (common name)
 }

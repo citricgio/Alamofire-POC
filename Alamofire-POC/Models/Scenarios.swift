@@ -38,11 +38,17 @@ final class Client {
         
         let response = await session
             .request(Self.url)
-            .authenticate(with: )
+            .authenticate(with: ClientCertificate.credential)
             .serializingDecodable(Pong.self)
             .response
         
-        switch response
-        return "response"
+        let status = response.response.map { String($0.statusCode) } ?? "-"
+        
+        switch response.result {
+        case .success(let pong):
+            return "deu bom, HTTP: \(status)"
+        case .failure(let error):
+            return "deu ruim, HTTP: \(status) \(error.localizedDescription)"
+        }
     }
 }
