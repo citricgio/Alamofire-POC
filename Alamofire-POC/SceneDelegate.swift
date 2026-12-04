@@ -6,10 +6,12 @@
 //
 
 import UIKit
+import DebugSwift
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
+    let debugSwift = DebugSwift()
     
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         guard let windowScene = scene as? UIWindowScene else { return }
@@ -18,6 +20,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         window.rootViewController = UINavigationController(rootViewController: ScenariosViewController())
         window.makeKeyAndVisible()
         self.window = window
+        
+        debugSwift.setup().show()
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {
