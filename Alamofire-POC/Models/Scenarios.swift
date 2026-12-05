@@ -18,7 +18,7 @@ enum Scenario: String, CaseIterable {
         case .alamofireOnly:
             "Request using Alamofire with certificate (causing a bug)"
         case .registeredDelegate:
-            "Request using registerDelegateForDebugSwift()"
+            "Request using URLSessionDelegateRegistry.shared.register"
         }
     }
     
