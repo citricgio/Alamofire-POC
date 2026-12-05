@@ -1,5 +1,5 @@
 {
-  "originHash" : "6ba9f410e05192e106ca4b64263df40c4dc247eebe480dbb7bc0fec5e06ea780",
+  "originHash" : "bc7bd539f305b22ad1ae99e30d3e0f3e327159262c51c122d037c7b39e3c3f76",
   "pins" : [
     {
       "identity" : "alamofire",
@@ -13,10 +13,10 @@
     {
       "identity" : "debugswift",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/DebugSwift/DebugSwift",
+      "location" : "https://github.com/citricgio/DebugSwift.git",
       "state" : {
-        "revision" : "caabce0bfc7feccabe210698763b26e9ccfff002",
-        "version" : "1.20.0"
+        "branch" : "fix/alamofire-certificate-requests",
+        "revision" : "3b6abaa90539a13859faca51052060d2bb63b2e9"
       }
     }
   ],

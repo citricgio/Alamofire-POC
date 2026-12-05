@@ -12,6 +12,7 @@ import DebugSwift
 enum Scenario: String, CaseIterable {
     case alamofireOnly
     case registeredDelegate
+    case challengeHandler
     
     var title: String {
         switch self {
@@ -19,6 +20,8 @@ enum Scenario: String, CaseIterable {
             "Request using Alamofire with certificate (causing a bug)"
         case .registeredDelegate:
             "Request using URLSessionDelegateRegistry.shared.register"
+        case .challengeHandler:
+            "Request using authenticationChallengeHandler (my fix for debug swift)"
         }
     }
     
@@ -27,6 +30,8 @@ enum Scenario: String, CaseIterable {
         case .alamofireOnly:
             "Expected: failure 403 / empty data"
         case .registeredDelegate:
+            "Expected: 200"
+        case .challengeHandler:
             "Expected: 200"
         }
     }
