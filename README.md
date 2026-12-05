@@ -4,4 +4,4 @@ Esta POC serve para entender um bug no repo DebugSwift que fazia com que chamada
 ## Conclusões
 URLSessionDelegateRegistry.shared.register funciona mas não elimina o problema original, que é o servidor não enxergar a credencial do .authenticate(with:) do Alamofire, porque a request não repassa as credenciais do Alamofire para o DebugSwift. Isso faz com que o dev dependa de implementar o delegate, pois sem ele não funciona
 
-
+## Solução
