@@ -9,3 +9,8 @@ Não existe uma forma limpa de repassar as credenciais entre as URLSessions porq
 O uso de URLSessionDelegateRegistry resolve o problema repassando o certificado que fica dentro do app quando o servidor solicita, mas o desenvolvedor precisa implementar um delegate que entregue o certificado ao DebugSwift e manter uma referência forte a ele, já que o registro é weak.
 
 Como alternativa, criei o authenticationChallengeHandler, que faz o mesmo com uma closure, sem necessidade de criar um delegate, por isso ele facilita a implementação. Ele retorna um bool, para que, quando não tratar um challenge (false), o DebugSwift siga o fluxo normal, consultando o delegate registrado para executar alguma tarefa.
+
+## Demonstração
+
+https://github.com/user-attachments/assets/5fcf7818-3999-46cd-908e-5f78c5c94b8a
+
