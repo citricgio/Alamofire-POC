@@ -15,6 +15,7 @@ final class ScenariosViewController: UIViewController {
     private let tableView = UITableView(frame: .zero, style: .insetGrouped)
     private var running = false
     private var client = Client()
+    private var results: [Scenario: String] = [:]
     
     // MARK: - Lifecycle
     
@@ -64,6 +65,10 @@ extension ScenariosViewController: UITableViewDataSource {
         Scenario.allCases.count
     }
     
+    func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
+        "Toque para simular"
+    }
+    
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "cell", for: indexPath)
         var content = cell.defaultContentConfiguration()
@@ -71,7 +76,12 @@ extension ScenariosViewController: UITableViewDataSource {
         content.secondaryTextProperties.numberOfLines = 0
         
         let scenario = Scenario.allCases[indexPath.row]
+        
         content.text = scenario.title
+        content.textProperties.color = running ? .secondaryLabel : .systemBlue
+        content.secondaryText = results[scenario]
+        
+        cell.selectionStyle = running ? .none : .default
         cell.contentConfiguration = content
         return cell
     }
@@ -95,6 +105,7 @@ extension ScenariosViewController: UITableViewDelegate {
         tableView.reloadData()
         
         let result = await client.run(scenario: scenario)
+        results[scenario] = result
         
         running = false
         tableView.reloadData()
