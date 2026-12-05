@@ -13,12 +13,12 @@ final class Client {
     
     static let url = "https://localhost:8443/ping"
     private lazy var session = Session(configuration: .default)
-    private weak var delegate: ClientCertificateDelegate?
+    private var delegate: ClientCertificateDelegate? //needs to store a strong reference for the request to run with a certificate (in this case, doesn't cause memory leak)
     
     func run(scenario: Scenario) async -> String {
         switch scenario {
         case .alamofireOnly:
-            break
+            delegate = nil
         case .registeredDelegate:
             let delegate = ClientCertificateDelegate()
             self.delegate = delegate
