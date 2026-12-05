@@ -16,6 +16,9 @@ final class Client {
     private var delegate: ClientCertificateDelegate? //needs to store a strong reference for the request to run with a certificate (in this case, doesn't cause memory leak)
     
     func run(scenario: Scenario) async -> String {
+        // The handler is global: reset it so each scenario starts clean.
+        DebugSwift.Network.shared.authenticationChallengeHandler = nil
+
         switch scenario {
         case .alamofireOnly:
             delegate = nil
