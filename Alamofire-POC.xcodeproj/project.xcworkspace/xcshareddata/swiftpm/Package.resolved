@@ -16,7 +16,7 @@
       "location" : "https://github.com/citricgio/DebugSwift.git",
       "state" : {
         "branch" : "fix/alamofire-certificate-requests",
-        "revision" : "3b6abaa90539a13859faca51052060d2bb63b2e9"
+        "revision" : "5b0ce60804d389374d4f29aa30267f256075938c"
       }
     }
   ],

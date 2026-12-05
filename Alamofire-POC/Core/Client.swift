@@ -29,11 +29,11 @@ final class Client {
         case .challengeHandler:
             let credential = ClientCertificate.credential
             DebugSwift.Network.shared.authenticationChallengeHandler = { challenge, completion in
-                if challenge.protectionSpace.authenticationMethod == NSURLAuthenticationMethodClientCertificate {
-                    completion(.useCredential, credential)
-                } else {
-                    completion(.performDefaultHandling, nil)
+                guard challenge.protectionSpace.authenticationMethod == NSURLAuthenticationMethodClientCertificate else {
+                    return false 
                 }
+                completion(.useCredential, credential)
+                return true
             }
         }
         
