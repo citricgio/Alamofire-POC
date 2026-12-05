@@ -9,8 +9,8 @@ import Foundation
 
 nonisolated struct Pong: Decodable {
     let ok: Bool
-    let clientCN: String //nome do certificado q o servidor recebeu (common name)
+    let clientCN: String //client certificate name
 }
 
-// exemplo de response do backend
+// Backend response example
 // {"ok": true, clientCN: "poc-client", "path": "/ping"}

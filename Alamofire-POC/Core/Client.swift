@@ -1,0 +1,57 @@
+//
+//  Client.swift
+//  Alamofire-POC
+//
+//  Created by Giovanna Micher on 05/12/26.
+//
+
+import Foundation
+import DebugSwift
+import Alamofire
+
+final class Client {
+    
+    static let url = "https://localhost:8443/ping"
+    private lazy var session = Session(configuration: .default)
+    private weak var delegate: ClientCertificateDelegate?
+    
+    func run(scenario: Scenario) async -> String {
+        switch scenario {
+        case .alamofireOnly:
+            break
+        case .registeredDelegate:
+            let delegate = ClientCertificateDelegate()
+            self.delegate = delegate
+            URLSessionDelegateRegistry.shared.register(delegate: delegate)
+        }
+        
+        let response = await session
+            .request(Self.url)
+            .authenticate(with: ClientCertificate.credential)
+            .serializingDecodable(Pong.self)
+            .response
+        
+        let status = response.response.map { String($0.statusCode) } ?? "-"
+        
+        switch response.result {
+        case .success(let pong):
+            return "SUCCESS HTTP: \(status), clientCN=\(pong.clientCN)"
+        case .failure(let error):
+            return "FAILURE HTTP: \(status) \(error.localizedDescription)"
+        }
+    }
+}
+
+private final class ClientCertificateDelegate: NSObject, URLSessionDelegate {
+    func urlSession(
+        _ session: URLSession,
+        didReceive challenge: URLAuthenticationChallenge,
+        completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void
+    ) {
+        if challenge.protectionSpace.authenticationMethod == NSURLAuthenticationMethodClientCertificate {
+            completionHandler(.useCredential, ClientCertificate.credential)
+        } else {
+            completionHandler(.performDefaultHandling, nil)
+        }
+    }
+}

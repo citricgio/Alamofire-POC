@@ -11,13 +11,13 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         peer = self.connection.getpeercert()
         if not peer:
-            print(f"{self.path}: SEM!! certificado de cliente -> 403 (corpo vazio)")
+            print(f"{self.path}: without client certificate -> 403 (empty data)")
             self.send_response(403)
             self.send_header("Content-Length", "0")
             self.end_headers()
             return
         cn = dict(x[0] for x in peer["subject"]).get("commonName")
-        print(f"{self.path}: COM certificado CN={cn} -> 200")
+        print(f"{self.path}: with client certificate CN={cn} -> 200")
         body = json.dumps({"ok": True, "clientCN": cn, "path": self.path}).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
@@ -35,5 +35,5 @@ ctx.verify_mode = ssl.CERT_REQUIRED if STRICT else ssl.CERT_OPTIONAL
 
 httpd = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
 httpd.socket = ctx.wrap_socket(httpd.socket, server_side=True)
-print(f"mTLS server em https://localhost:{PORT} (strict={STRICT})")
+print(f"mTLS server on https://localhost:{PORT} (strict={STRICT})")
 httpd.serve_forever()
