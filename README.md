@@ -12,5 +12,7 @@ Como alternativa, criei o authenticationChallengeHandler, que faz o mesmo com um
 
 ## Demonstração
 
+OBS: Nesse exemplo, os três cenários fazem a mesma requisição Alamofire no método run() e todos são interceptados pelo debugSwift
+
 https://github.com/user-attachments/assets/5fcf7818-3999-46cd-908e-5f78c5c94b8a
 
