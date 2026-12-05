@@ -29,7 +29,7 @@ final class ScenariosViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "Cenários"
+        title = "mTLS + DebugSwift"
         navigationController?.navigationBar.prefersLargeTitles = true
         view.backgroundColor = .systemGroupedBackground
         setupTableView()
@@ -79,7 +79,12 @@ extension ScenariosViewController: UITableViewDataSource {
         
         content.text = scenario.title
         content.textProperties.color = running ? .secondaryLabel : .systemBlue
-        content.secondaryText = results[scenario]
+        
+        var detail = scenario.expectation
+        if let result = results[scenario] {
+            detail += "\n" + result
+        }
+        content.secondaryText = detail
         
         cell.selectionStyle = running ? .none : .default
         cell.contentConfiguration = content

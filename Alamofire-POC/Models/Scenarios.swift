@@ -12,6 +12,7 @@ import DebugSwift
 enum Scenario: String, CaseIterable {
     case alamofireOnly
     case registeredDelegate
+    case authenticationChallengeHandler
     
     var title: String {
         switch self {
@@ -19,6 +20,19 @@ enum Scenario: String, CaseIterable {
             "Alamofire com certificado (como atua hoje, bug!)"
         case .registeredDelegate:
             "registerDelegateForDebugSwift()"
+        case .authenticationChallengeHandler:
+            "authenticationChallengeHandler (correção)"
+        }
+    }
+    
+    var expectation: String {
+        switch self {
+        case .alamofireOnly:
+            "esperado: falha 403 / empty data"
+        case .registeredDelegate:
+            "esperado: falha 403 / empty data"
+        case .authenticationChallengeHandler:
+            "esperado 200"
         }
     }
 }
@@ -35,6 +49,9 @@ final class Client {
             break
         case .registeredDelegate:
             session.session.registerDelegateForDebugSwift()
+        case .authenticationChallengeHandler:
+            let credential = ClientCertificate.credential
+            DebugSwift.Network.shared.authe
         }
         
         let response = await session
