@@ -25,6 +25,7 @@ enum Scenario: String, CaseIterable {
 
 final class Client {
     
+    
     static let url = "https://localhost:8443/ping"
     private lazy var session = Session(configuration: .default)
     

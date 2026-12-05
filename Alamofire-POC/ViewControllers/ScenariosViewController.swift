@@ -13,6 +13,8 @@ final class ScenariosViewController: UIViewController {
     // MARK: - Properties
     
     private let tableView = UITableView(frame: .zero, style: .insetGrouped)
+    private var running = false
+    private var client = Client()
     
     // MARK: - Lifecycle
     
@@ -81,6 +83,20 @@ extension ScenariosViewController: UITableViewDataSource {
 extension ScenariosViewController: UITableViewDelegate {
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        tableView.deselectRow(at: indexPath, animated: true)
+        guard !running else { return }
+        let scenario = Scenario.allCases[indexPath.row]
+        Task {
+            await run(scenario: scenario)
+        }
+    }
+    
+    private func run(scenario: Scenario) async {
+        running = true
+        tableView.reloadData()
+        
+        let result = await client.run(scenario: scenario)
+        
+        running = false
+        tableView.reloadData()
     }
 }
