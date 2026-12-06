@@ -6,9 +6,9 @@ Isso acontece pois o DebugSwift usa uma URLSession própria, que não recebe a c
 ## Conclusões
 Não existe uma forma limpa de repassar as credenciais entre as URLSessions porque elas ficam dentro do Alamofire, e o DebugSwift não tem acesso a ela. Só funciona se o DebugSwift não interceptar o request, mas ela não apareceria nos logs do app.
 
-O uso de URLSessionDelegateRegistry resolve o problema repassando o certificado que fica dentro do app quando o servidor solicita, mas o desenvolvedor precisa implementar um delegate que entregue o certificado ao DebugSwift e manter uma referência forte a ele, já que o registro é weak.
+O uso de URLSessionDelegateRegistry, já presente no repositório do DebugSwift, resolve o problema repassando o certificado que fica dentro do app quando o servidor solicita, mas o desenvolvedor precisa implementar um delegate que entregue o certificado ao DebugSwift e manter uma referência forte a ele.
 
-Como alternativa, criei o authenticationChallengeHandler, que faz o mesmo com uma closure, sem necessidade de criar um delegate, por isso ele facilita a implementação. Ele retorna um bool, para que, quando não for necessário tratar um challenge, o DebugSwift siga o fluxo normal, consultando o delegate registrado para executar alguma tarefa.
+Como alternativa, criei o authenticationChallengeHandler, que faz o mesmo que o delegate faria, mas com uma closure, sem necessidade de criar um delegate, por isso ele facilita a implementação. 
 
 ## Demonstração
 
