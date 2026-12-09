@@ -1,3 +1,20 @@
+## [EN]
+
+## Context
+
+This PoC was created to investigate a bug in the DebugSwift repository where HTTP requests made through the Alamofire networking library would fail whenever a client certificate was used. However, the same requests succeeded when DebugSwift was disabled.
+
+This happens because DebugSwift uses its own URLSession, which does not receive the credentials configured within Alamofire. When the server requests a client certificate, no certificate is provided, causing the request to fail with an HTTP 403 response and an empty payload. When DebugSwift is disabled, Alamofire handles the authentication challenge itself, allowing the request to succeed.
+
+## Conclusions
+
+There is no clean way to forward credentials between the two URLSession instances because the credentials are managed internally by Alamofire and are not accessible to DebugSwift. The only way it works without additional handling is to prevent DebugSwift from intercepting the request, but in that case the request would not appear in the application's logs.
+
+Using the URLSessionDelegateRegistry, which is already available in the DebugSwift repository, solves the problem by forwarding the client certificate stored within the application whenever the server requests it. However, the developer must implement a delegate that provides the certificate to DebugSwift and maintain a strong reference to that delegate.
+
+As an alternative, I created authenticationChallengeHandler, which provides the same functionality as the delegate-based solution but through a closure. This removes the need to create a dedicated delegate, making the implementation simpler and more straightforward.
+
+## [PT-BR]
 ## Contexto
 Esta POC serve para entender um bug no repo DebugSwift que fazia com que chamadas feitas pela biblioteca de rede Alamofire, quando feitas junto com um certificado do cliente, davam erro HTTP, mas quando desabilitava o DebugSwift, as requisições davam sucesso. 
 
